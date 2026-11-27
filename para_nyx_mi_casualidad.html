@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>Para Nyx, mi casualidad más hermosa</title>
+<style>
+:root{--night:#080d1c;--blue:#111d38;--silver:#e9edf7;--muted:#aab5ce;--gold:#d9c8a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 12%,#1b2b50 0%,#0c1428 38%,#050812 100%);color:var(--silver);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),radial-gradient(1px 1px at 140px 90px,#cbd8ff 99%,transparent),radial-gradient(2px 2px at 240px 180px,#fff 99%,transparent),radial-gradient(1px 1px at 330px 40px,#fff 99%,transparent);background-size:380px 260px;opacity:.5;animation:twinkle 6s ease-in-out infinite alternate}
+.stars:before{transform:translate(80px,60px) scale(1.3);opacity:.3}.stars:after{transform:translate(-40px,100px) scale(.8);opacity:.4}
+@keyframes twinkle{from{opacity:.2}to{opacity:.65}}
+section{min-height:100svh;padding:72px 22px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero{text-align:center;flex-direction:column;gap:20px}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(35px,8vw,68px);font-weight:400;line-height:1.12;max-width:850px;margin:0 auto;text-shadow:0 0 28px #9eafe855}
+.moon-wrap{width:180px;height:180px;margin:20px auto;display:grid;place-items:center;position:relative}
+.moon{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0%,#e8edf8 28%,#b9c6df 66%,#71809f 100%);box-shadow:0 0 30px #dce8ff88,0 0 90px #9cb5ef55;position:relative;cursor:pointer;border:0;transition:transform .5s}
+.moon:after{content:"";position:absolute;width:128px;height:128px;border-radius:50%;background:#111d38;left:35px;top:-12px;opacity:.9}
+.moon:hover{transform:scale(1.06)}
+.orbit{position:absolute;inset:0;border:1px solid #d8e2ff33;border-radius:50%;animation:spin 24s linear infinite}
+.orbit:after{content:"✦";position:absolute;top:17px;right:17px;color:#f4e6c2;font-size:17px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{font:12px Arial,sans-serif;letter-spacing:.12em;color:var(--muted)}
+button.action{background:transparent;color:var(--silver);border:1px solid #aab5ce88;padding:13px 22px;border-radius:99px;font:12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.25s}
+button.action:hover{background:#ffffff12;border-color:#fff}
+.content{max-width:760px;margin:auto;text-align:center}
+h2{font-size:clamp(28px,6vw,43px);font-weight:400;margin:0 0 25px}
+.poem{font-size:clamp(17px,3vw,21px);line-height:1.9;color:#e3e8f3;white-space:pre-line}
+.divider{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:35px auto}
+.dedication{font-size:clamp(23px,5vw,34px);line-height:1.45;font-style:italic;color:#f2e6ca}
+.small{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+input[type=file]{display:none}
+.upload{display:inline-block;border:1px solid #aab5ce66;border-radius:99px;padding:11px 17px;font:11px Arial,sans-serif;letter-spacing:.1em;color:var(--muted);cursor:pointer}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.photo{aspect-ratio:4/5;border:1px solid #dce5ff22;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#172440,#090f20);display:grid;place-items:center;color:#9eabc4;font:12px Arial,sans-serif}
+.photo img{width:100%;height:100%;object-fit:cover}
+footer{text-align:center;padding:35px 20px 55px;color:#8996b2;font:11px Arial,sans-serif;letter-spacing:.12em}
+#story{display:none}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<section class="hero" id="welcome">
+  <div class="eyebrow">Una historia bajo las estrellas</div>
+  <h1>Para Nyx,<br>mi casualidad más hermosa</h1>
+  <div class="moon-wrap"><div class="orbit"></div><button class="moon" id="openStory" aria-label="Abrir la sorpresa"></button></div>
+  <div class="hint">TOCÁ LA LUNA PARA DESCUBRIR TU SORPRESA</div>
+  <button class="action" id="enter">Tengo algo que contarte</button>
+</section>
+
+<main id="story">
+<section>
+  <div class="content">
+    <div class="eyebrow">Para la dueña de la noche</div>
+    <h2>Una diosa y un hombre con suerte</h2>
+    <p class="poem">Cuenta la noche que, entre estrellas y destinos,
+habitaba Nyx, diosa de la oscuridad,
+dueña de la luna, guardiana de los sueños,
+y de una belleza imposible de explicar.
+
+En su reino, donde el tiempo se detiene,
+donde hasta las estrellas aprenden a callar,
+nunca imaginó que entre tantos mortales
+habría un hombre capaz de hacerla mirar.
+
+Su nombre era Nico, un hombre con suerte,
+aunque no sabía cuánta tenía en realidad.
+Porque mientras otros buscaban milagros,
+él encontró uno sin siquiera buscar.
+
+Dicen que la suerte aparece una vez en la vida,
+que los astros se alinean por casualidad,
+pero Nico no ganó la lotería del destino:
+tuvo la fortuna de cruzarse con la eternidad.
+
+Y Nyx, que había visto nacer mil universos,
+que conocía los secretos de la inmensidad,
+descubrió que hasta una diosa puede sentirse pequeña
+cuando encuentra a alguien a quien quiere amar.
+
+Quizás él no tenga un reino entre las estrellas,
+ni pueda ofrecerle la inmortalidad,
+pero tiene algo que ni los dioses poseen:
+un corazón capaz de elegirla cada día, una vez más.
+
+Y si alguna noche la luna brilla diferente,
+si las estrellas parecen querer conspirar,
+no será un capricho del cielo ni una casualidad…
+
+Será Nyx sonriendo desde la oscuridad,
+porque hasta una diosa de la noche tuvo la suerte
+de encontrar a su Nico en la inmensidad.</p>
+    <div class="divider"></div>
+    <p class="dedication">«Si la suerte tiene nombre,<br>el mío es haberte encontrado».</p>
+    <p class="small">De Nico para Nyx. Por todas las noches que todavía nos quedan por compartir.</p>
+  </div>
+</section>
+<section>
+  <div class="content">
+    <div class="eyebrow">Nuestros recuerdos</div>
+    <h2>Un pedacito de nuestra historia</h2>
+    <p class="small">Podés agregar acá las fotos que quieras que formen parte de la sorpresa.</p>
+    <div class="gallery" id="gallery">
+      <div class="photo">Nuestro recuerdo 1</div><div class="photo">Nuestro recuerdo 2</div><div class="photo">Nuestro recuerdo 3</div>
+    </div>
+    <div class="controls">
+      <label class="upload" for="photos">AGREGAR FOTOGRAFÍAS</label>
+      <input id="photos" type="file" accept="image/*" multiple>
+      <label class="upload" for="music">CARGAR CANCIÓN</label>
+      <input id="music" type="file" accept="audio/*">
+    </div>
+    <p class="small" style="margin-top:16px">La canción empieza cuando tocás reproducir. Para usar “Túnel de la vida”, seleccioná un archivo de audio que tengas disponible.</p>
+    <div class="controls"><button class="action" id="play">Reproducir música</button><button class="action" id="pause">Pausar</button></div>
+    <audio id="audio" loop></audio>
+  </div>
+</section>
+<footer>BAJO EL MISMO CIELO · NICO & NYX</footer>
+</main>
+<script>
+const welcome=document.getElementById('welcome'),story=document.getElementById('story');
+function reveal(){welcome.style.display='none';story.style.display='block';window.scrollTo(0,0)}
+document.getElementById('openStory').addEventListener('click',reveal);
+document.getElementById('enter').addEventListener('click',reveal);
+const audio=document.getElementById('audio');
+document.getElementById('music').addEventListener('change',e=>{const f=e.target.files[0];if(f){audio.src=URL.createObjectURL(f);audio.play().catch(()=>{});}});
+document.getElementById('play').addEventListener('click',()=>audio.play().catch(()=>alert('Primero cargá un archivo de audio.')));
+document.getElementById('pause').addEventListener('click',()=>audio.pause());
+document.getElementById('photos').addEventListener('change',e=>{
+ const files=[...e.target.files];const gallery=document.getElementById('gallery');gallery.innerHTML='';
+ files.forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Recuerdo de Nico y Nyx';box.appendChild(img);gallery.appendChild(box);});
+});
+</script>
+</body>
+</html>
